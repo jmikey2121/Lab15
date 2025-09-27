@@ -38,4 +38,29 @@ int main() {
     string t;  // title
     int y;     // year
     string w;  // screenwriter
+    
+    if (fin.good()) {
+        while (getline(fin, t)) {
+            if (!(fin >> y)) break;
+            fin.ignore(numeric_limits<streamsize>::max(), '\n');
+            if (!getline(fin, w)) break;
+            Movie tmp;
+            tmp.setTitle(t);
+            tmp.setYearReleased(y);
+            tmp.setScreenWriter(w);
+            movies.push_back(tmp);
+        }
+        fin.close();
+    } else {
+        cout << "Input file not found.\n";
+        return 1;
+    }
+
+    // output vector
+    for (const auto& m : movies) {
+        m.print();
+    }
+
+    return 0;
+}
 
